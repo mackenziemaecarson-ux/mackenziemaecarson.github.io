@@ -192,9 +192,13 @@
     <tr><td>Restricted-license email from DPS</td><td>04 – Texas DPS &amp; Driver License</td></tr>
     <tr><td>12-hour DWI course receipt</td><td>05 – DWI Education &amp; Assessments</td></tr>
     <tr><td>DWI screening assessment instructions</td><td>05 – DWI Education &amp; Assessments</td></tr>
+    <tr><td>Budget Worksheet (CSC 182)</td><td>02 – Probation Requirements</td></tr>
+    <tr><td>Probation fee statements and payment receipts</td><td>06 – Payments &amp; Receipts</td></tr>
+    <tr><td>Appointment text messages (screenshots)</td><td>07 – Attorney &amp; Probation Correspondence</td></tr>
   </tbody>
 </table>
 </div>
+<div class="note"><strong>Uploading documents:</strong> Upload and view your documents in your <b>private case file page</b> in Claude. This public page doesn't take uploads, so nothing personal is ever stored here.</div>
 <div class="note"><strong>Keep originals unchanged.</strong> If you have more than one version of the DPS notice, keep every version and label each one by date.</div>
 
 <!-- ============ 2. REMINDERS ============ -->
@@ -304,7 +308,8 @@
     { g: "Probation", items: [
       ["Review all probation conditions", "Record each condition, deadline, reporting requirement, and proof required."],
       ["Confirm probation reporting schedule", "Record meeting dates and reporting instructions."],
-      ["Clarify DWI screening assessment", "Confirm provider, deadline, assessment type, and submission process."]
+      ["Clarify DWI screening assessment", "Confirm provider, deadline, assessment type, and submission process."],
+      ["Attend every scheduled probation appointment", "Save each appointment text as a screenshot and file it in folder 07."]
     ]},
     { g: "IID & DPS", items: [
       ["Confirm IID remains operational", "Keep installation and service records."],
@@ -317,6 +322,11 @@
       ["Complete 12-hour DWI education course", "Save the completion certificate."],
       ["Confirm victim impact panel requirements", "Verify registration, completion, and proof-submission instructions."],
       ["Complete DWI screening assessment", "Save the completion documentation and submission confirmation."]
+    ]},
+    { g: "Payments & Receipts", items: [
+      ["Pay monthly probation fees", "Pay the amount due each month and save the receipt in folder 06."],
+      ["Pay court costs/fines installment", "Pay on the agreed schedule and save the receipt in folder 06."],
+      ["Complete Budget Worksheet (CSC 182)", "Fill it in, sign it, and bring it to your supervision officer. Keep a copy in folder 02."]
     ]}
   ];
 
@@ -330,7 +340,10 @@
     ["$10 DPS fee", "Previously reported paid", "DPS acknowledgment"],
     ["12-hour DWI course", "Registered", "Completion and certificate"],
     ["DWI screening assessment", "Needs clarification", "Provider, deadline, completion"],
-    ["Victim impact panel", "Registered", "Completion and proof"]
+    ["Victim impact panel", "Registered", "Completion and proof"],
+    ["Monthly probation fees", "Pending confirmation", "Amount due each month and that payments are posted"],
+    ["Court costs/fines", "In progress", "Payment plan, next due date, and remaining balance"],
+    ["Budget worksheet (CSC 182)", "Needs review", "Completed, signed, and turned in to the officer"]
   ];
   var STATUSES = ["Urgent / verify", "Needs review", "Needs comparison", "Needs clarification", "Active / verify terms",
     "Pending confirmation", "Previously reported paid", "Registered", "In progress", "Verified", "Completed", "Submitted"];
