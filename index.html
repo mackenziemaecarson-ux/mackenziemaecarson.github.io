@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f1115">
+  <title>Probation Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand">Probation Tracker</h1>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="#home" data-tab="home">Home</a>
+      <a href="#court" data-tab="court">Court &amp; Appointments</a>
+      <a href="#money" data-tab="money">Payments &amp; Costs</a>
+      <a href="#conditions" data-tab="conditions">Conditions</a>
+      <a href="#case" data-tab="case">Case Info</a>
+      <a href="#notes" data-tab="notes">Notes</a>
+      <a href="#backup" data-tab="backup">Backup</a>
+    </nav>
+  </header>
+
+  <main id="app" class="container" tabindex="-1"></main>
+
+  <dialog id="dialog">
+    <form id="dialog-form" method="dialog">
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-fields"></div>
+      <div class="row-buttons">
+        <button type="submit" class="btn primary" value="save">Save</button>
+        <button type="button" class="btn" id="dialog-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="footer container">
+    Your information is saved only on this device, in this browser. Use <a href="#backup">Backup</a> to keep a copy.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
