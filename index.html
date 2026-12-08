@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CASE COMMAND – Texas DWI</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2330;
+    --line: #2d3748;
+    --text: #e6edf3;
+    --muted: #a8b3c1;
+    --accent: #7cc4ff;
+    --urgent: #ff7b72;
+    --urgent-bg: #2a1214;
+    --warn: #f2cc60;
+    --ok: #7ee787;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 21px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 1.5rem 1.1rem 4rem; }
+  header.top { padding: 1.4rem 0 0.6rem; border-bottom: 2px solid var(--line); margin-bottom: 1.2rem; }
+  .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .12em; font-size: .8rem; text-transform: uppercase; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: .3rem 0 .5rem; }
+  h2 { font-size: 1.55rem; margin: 2.6rem 0 .8rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+  h2 .num { color: var(--accent); margin-right: .4rem; }
+  h3 { font-size: 1.15rem; margin: 1.4rem 0 .5rem; }
+  p { margin: .5rem 0 .9rem; }
+  .lead { color: var(--muted); font-size: 1.05rem; }
+  a { color: var(--accent); }
+  code, .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .9em; background: var(--panel-2); padding: .1em .35em; border-radius: 5px; }
+
+  nav.toc { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; }
+  nav.toc a { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: .35rem .85rem; text-decoration: none; font-size: .85rem; color: var(--text); }
+  nav.toc a:hover { border-color: var(--accent); }
+
+  .alert { background: var(--urgent-bg); border: 2px solid var(--urgent); border-radius: 14px; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+  .alert strong.tag { color: var(--urgent); text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; display: block; margin-bottom: .2rem; }
+  .note { background: var(--panel); border-left: 5px solid var(--warn); border-radius: 10px; padding: .9rem 1.1rem; margin: 1rem 0; }
+  .note strong { color: var(--warn); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: .9rem; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; }
+  .card .fnum { color: var(--accent); font-weight: 800; font-size: 1.3rem; }
+  .card .fname { font-weight: 700; font-size: 1.05rem; display: block; margin: .1rem 0 .3rem; }
+  .card .fdesc { color: var(--muted); font-size: .95rem; }
+  .root-folder { font-weight: 800; font-size: 1.15rem; background: var(--panel-2); border: 1px dashed var(--accent); border-radius: 12px; padding: .7rem 1rem; margin-bottom: .9rem; }
+
+  table { width: 100%; border-collapse: collapse; margin: .6rem 0 1rem; font-size: .95rem; }
+  th, td { text-align: left; padding: .7rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--panel-2); color: var(--accent); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+  tr:nth-child(even) td { background: rgba(255,255,255,.02); }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .table-scroll table { margin: 0; }
+
+  .lists { display: grid; gap: .6rem; }
+  .listrow { display: flex; gap: .9rem; align-items: baseline; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .75rem 1rem; }
+  .listrow .lname { font-weight: 700; min-width: 13rem; }
+  .listrow .ldesc { color: var(--muted); }
+  .listrow.urgent .lname { color: var(--urgent); }
+
+  /* Checklist */
+  .progress { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: .6rem 0; border-bottom: 1px solid var(--line); margin-bottom: .6rem; }
+  .bar { height: 14px; background: var(--panel-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+  .bar > div { height: 100%; width: 0; background: linear-gradient(90deg, #3fb950, var(--ok)); transition: width .3s; }
+  .progress .count { font-weight: 800; font-size: 1.1rem; margin-bottom: .35rem; }
+  .group-title { font-size: 1.1rem; font-weight: 800; margin: 1.4rem 0 .5rem; color: var(--accent); }
+  .group-title.urgent { color: var(--urgent); }
+  label.task { display: flex; gap: .85rem; align-items: flex-start; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .85rem 1rem; margin: .5rem 0; cursor: pointer; }
+  label.task:hover { border-color: var(--accent); }
+  label.task input { width: 1.5rem; height: 1.5rem; margin-top: .2rem; accent-color: #3fb950; flex: none; cursor: pointer; }
+  label.task .t { font-weight: 700; display: block; }
+  label.task .d { color: var(--muted); font-size: .95rem; display: block; }
+  label.task.done { opacity: .6; }
+  label.task.done .t { text-decoration: line-through; }
+
+  select.status { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; font-size: .9rem; padding: .35rem .5rem; font-family: inherit; }
+  .status-print { display: none; }
+  .s-urgent { color: var(--urgent) !important; border-color: var(--urgent) !important; }
+  .s-review { color: var(--warn) !important; }
+  .s-done { color: var(--ok) !important; border-color: var(--ok) !important; }
+
+  ol.steps li, ul.plain li { margin: .45rem 0; }
+
+  .tool { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem; margin: 1rem 0; }
+  .tool .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .7rem; }
+  .tool label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: .2rem; }
+  .tool input, .tool select { width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: .55rem .6rem; font-size: 1rem; font-family: inherit; }
+  .out { margin-top: .9rem; font-family: "SF Mono", Menlo, Consolas, monospace; background: #0a0d12; border: 1px solid var(--accent); border-radius: 10px; padding: .8rem; word-break: break-all; font-size: .95rem; }
+
+  .btns { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+  button, .btn { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: .6rem 1rem; font-size: .95rem; font-family: inherit; cursor: pointer; text-decoration: none; display: inline-block; }
+  button:hover, .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; font-weight: 700; }
+
+  footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+
+  @media (max-width: 640px) {
+    html { font-size: 19px; }
+    h1 { font-size: 1.8rem; }
+    .listrow { flex-direction: column; gap: .1rem; }
+    .listrow .lname { min-width: 0; }
+  }
+
+  /* Print / packet */
+  @page { margin: 0.5in; }
+  @page :first { }
+  @media print {
+    html { font-size: 12.5pt; }
+    .no-print, nav.toc, .progress .bar { display: none !important; }
+    .progress { position: static; border: 0; }
+    h2 { break-before: page; border-top: 0; }
+    h2.keep { break-before: auto; }
+    .card, label.task, .listrow, tr { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+    body:not(.dark-print) {
+      --bg: #fff; --panel: #fff; --panel-2: #f1f3f6; --line: #c9d1d9; --text: #111; --muted: #444;
+      --accent: #0b4f9c; --urgent: #b42318; --urgent-bg: #fff3f2; --warn: #8a6100; --ok: #1a7f37;
+    }
+    body.dark-print { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 15pt; }
+    body.dark-print .wrap { max-width: none; padding: 0.55in 0.6in; }
+    .note, .alert, .tool { break-inside: avoid; }
+    .group-title, h3 { break-after: avoid; }
+    select.status { display: none; }
+    .status-print { display: inline !important; font-weight: 700; }
+    label.task.done { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">Command Center · Apple Files + Apple Reminders</div>
+  <h1>CASE COMMAND – TEXAS DWI</h1>
+  <p class="lead">Texas DWI Court &amp; Probation Command Center. Apple Files is your document record. Apple Reminders is your task and compliance tracker. Use the same names in both, so every requirement has a matching document and a matching reminder.</p>
+  <nav class="toc no-print">
+    <a href="#files">1 · Files</a>
+    <a href="#docs">Document map</a>
+    <a href="#reminders">2 · Reminders</a>
+    <a href="#checklist">3 · Checklist</a>
+    <a href="#register">4 · Register</a>
+    <a href="#routine">5 · Routine</a>
+    <a href="#first">6 · Do first</a>
+  </nav>
+  <div class="btns no-print">
+    <a class="btn primary" href="case-command-packet.pdf">Download the PDF packet</a>
+    <a class="btn" href="case-command-folders.zip">Download the folder set (.zip)</a>
+    <button type="button" onclick="window.print()">Print this page</button>
+  </div>
+</header>
+
+<div class="alert">
+  <strong class="tag">Do this first</strong>
+  Handle the <b>DPS license issue</b> and the <b>court-order review</b> first. A possible <b>December 20, 2026</b> cancellation date came up earlier. Check it against your <b>current DPS notice</b>. Don't assume it's still correct.
+</div>
+
+<!-- ============ 1. FILES ============ -->
+<h2 id="files" class="keep"><span class="num">1</span>Apple Files: your case folder</h2>
+<p>In <b>iCloud Drive</b>, create one main folder. Put these eight folders inside it.</p>
+<div class="root-folder">📁 CASE COMMAND – TEXAS DWI</div>
+<div class="grid">
+  <div class="card"><span class="fnum">01</span><span class="fname">Court Documents &amp; Orders</span><span class="fdesc">Judgment, original bond conditions, probation order, IID orders</span></div>
+  <div class="card"><span class="fnum">02</span><span class="fname">Probation Requirements</span><span class="fdesc">Conditions, reporting instructions, evaluations, compliance records</span></div>
+  <div class="card"><span class="fnum">03</span><span class="fname">Ignition Interlock (IID)</span><span class="fdesc">Installation, service, calibration, monthly reports, receipts</span></div>
+  <div class="card"><span class="fnum">04</span><span class="fname">Texas DPS &amp; Driver License</span><span class="fdesc">Cancellation notices, restricted-license correspondence, fee confirmations</span></div>
+  <div class="card"><span class="fnum">05</span><span class="fname">DWI Education &amp; Assessments</span><span class="fdesc">12-hour course, screening assessment, victim impact panel</span></div>
+  <div class="card"><span class="fnum">06</span><span class="fname">Payments &amp; Receipts</span><span class="fdesc">Court costs, probation fees, IID payments, program receipts</span></div>
+  <div class="card"><span class="fnum">07</span><span class="fname">Attorney &amp; Probation Correspondence</span><span class="fdesc">Emails, letters, questions, written instructions</span></div>
+  <div class="card"><span class="fnum">08</span><span class="fname">Completion Certificates &amp; Records</span><span class="fdesc">Certificates, proof of completion, submission confirmations</span></div>
+</div>
+<p class="no-print" style="margin-top:1rem">Shortcut: download the <a href="case-command-folders.zip">folder set (.zip)</a>, open it in the Files app, and move the unzipped folder into iCloud Drive.</p>
+
+<h3 id="docs">Where your current documents go</h3>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Document</th><th>Files folder</th></tr></thead>
+  <tbody>
+    <tr><td>Original bond conditions</td><td>01 – Court Documents &amp; Orders</td></tr>
+    <tr><td>Court judgment / sentencing order</td><td>01 – Court Documents &amp; Orders</td></tr>
+    <tr><td>Conditions of probation</td><td>02 – Probation Requirements</td></tr>
+    <tr><td>Ignition interlock order</td><td>03 – Ignition Interlock (IID)</td></tr>
+    <tr><td>Texas DPS cancellation notice</td><td>04 – Texas DPS &amp; Driver License</td></tr>
+    <tr><td>Restricted-license email from DPS</td><td>04 – Texas DPS &amp; Driver License</td></tr>
+    <tr><td>12-hour DWI course receipt</td><td>05 – DWI Education &amp; Assessments</td></tr>
+    <tr><td>DWI screening assessment instructions</td><td>05 – DWI Education &amp; Assessments</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note"><strong>Keep originals unchanged.</strong> If you have more than one version of the DPS notice, keep every version and label each one by date.</div>
+
+<!-- ============ 2. REMINDERS ============ -->
+<h2 id="reminders"><span class="num">2</span>Apple Reminders: your compliance lists</h2>
+<p>Create a list <b>group</b> called <b>CASE COMMAND</b>. Inside it, create these seven lists.</p>
+<div class="lists">
+  <div class="listrow urgent"><span class="lname">URGENT – Deadlines</span><span class="ldesc">Time-sensitive court, probation, and DPS matters</span></div>
+  <div class="listrow"><span class="lname">Court &amp; Legal</span><span class="ldesc">Orders, attorney questions, court dates</span></div>
+  <div class="listrow"><span class="lname">Probation</span><span class="ldesc">Reporting, conditions, assessments, compliance</span></div>
+  <div class="listrow"><span class="lname">IID &amp; DPS</span><span class="ldesc">Interlock maintenance and driver-license status</span></div>
+  <div class="listrow"><span class="lname">DWI Programs</span><span class="ldesc">Education, screening, victim impact panel</span></div>
+  <div class="listrow"><span class="lname">Payments &amp; Receipts</span><span class="ldesc">Fees, payment dates, confirmations</span></div>
+  <div class="listrow"><span class="lname">Completed &amp; Submitted</span><span class="ldesc">Completed requirements and proof of submission</span></div>
+</div>
+<p class="no-print" style="margin-top:.8rem;color:var(--muted)">On iPhone: Reminders → Edit → Add Group → name it CASE COMMAND → add the lists above.</p>
+
+<!-- ============ 3. CHECKLIST ============ -->
+<h2 id="checklist"><span class="num">3</span>Your first reminders</h2>
+<p>These are the first tasks for the requirements you've described. Check them off here as you create each one in Apple Reminders. <b>Add dates only after you check the actual court or agency instructions.</b></p>
+<div class="progress">
+  <div class="count"><span id="doneCount">0</span>/<span id="totalCount">18</span> checked</div>
+  <div class="bar"><div id="barFill"></div></div>
+</div>
+<div id="checklist-body"></div>
+<div class="btns no-print">
+  <button type="button" id="resetChecks">Clear all checkmarks</button>
+</div>
+<p class="no-print" style="color:var(--muted);font-size:.9rem">Your checkmarks and statuses are saved only in this browser, on this device. Nothing is sent anywhere.</p>
+
+<!-- ============ 4. REGISTER ============ -->
+<h2 id="register"><span class="num">4</span>Master compliance register</h2>
+<p>Keep a copy of this register in <b>02 – Probation Requirements</b>. Update it whenever a requirement changes. Change the status here as things move along.</p>
+<div class="table-scroll">
+<table id="registerTable">
+  <thead><tr><th>Requirement</th><th>Current status</th><th>What must be verified</th></tr></thead>
+  <tbody></tbody>
+</table>
+</div>
+<div class="note"><strong>Important:</strong> The original bond conditions and the final probation order are separate legal documents. You believe the judge required IID for the whole probation period. Check that against the <b>signed probation order</b>. Don't treat the original bond requirement as proof of how long IID lasts now.</div>
+
+<!-- ============ 5. ROUTINE ============ -->
+<h2 id="routine"><span class="num">5</span>Recordkeeping routine</h2>
+<p>For each requirement:</p>
+<ol class="steps">
+  <li>Save the court order, agency notice, or instruction in <b>Files</b>.</li>
+  <li>Create a matching task in <b>Reminders</b>.</li>
+  <li>Add the actual deadline from the document, if there is one.</li>
+  <li>Put the document's file name in the reminder's notes.</li>
+  <li>When it's done, save the receipt, certificate, or written confirmation in Files.</li>
+  <li>Mark the reminder complete. Move any ongoing recordkeeping task to the right list.</li>
+</ol>
+
+<h3>File name format</h3>
+<p><code>YYYY-MM-DD – Document Type – Description</code></p>
+<p>Example: <code>2026-12-08 – DPS – Restricted License Email.pdf</code></p>
+
+<div class="tool no-print">
+  <h3 style="margin-top:0">File name builder</h3>
+  <div class="row">
+    <div><label for="fnDate">Date on the document</label><input type="date" id="fnDate"></div>
+    <div><label for="fnType">Document type</label>
+      <select id="fnType">
+        <option>Court</option><option>Probation</option><option>IID</option><option>DPS</option>
+        <option>DWI Program</option><option>Payment</option><option>Attorney</option><option>Certificate</option>
+      </select></div>
+    <div><label for="fnDesc">Description</label><input type="text" id="fnDesc" placeholder="Restricted License Email"></div>
+    <div><label for="fnExt">File type</label>
+      <select id="fnExt"><option>.pdf</option><option>.jpg</option><option>.png</option><option>.heic</option><option>.docx</option></select></div>
+  </div>
+  <div class="out" id="fnOut"></div>
+  <div class="btns"><button type="button" id="fnCopy">Copy file name</button></div>
+  <p style="color:var(--muted);font-size:.9rem;margin:0">Suggested folder: <b id="fnFolder"></b></p>
+</div>
+
+<!-- ============ 6. FIRST ============ -->
+<h2 id="first"><span class="num">6</span>What to set up first</h2>
+<ol class="steps">
+  <li><b>DPS license issue.</b> Pull up your current DPS notice. Confirm the effective date, the reason, and what's still outstanding.</li>
+  <li><b>Court-order review.</b> Read the signed judgment and probation order. List every condition and deadline.</li>
+  <li><b>Compare</b> the original bond conditions with the final probation order, especially the IID terms.</li>
+</ol>
+<div class="alert">
+  <strong class="tag">Verify</strong>
+  The possible <b>December 20, 2026</b> cancellation date needs to be checked against your current DPS notice. Don't assume it's still accurate.
+</div>
+<div class="note"><strong>Next step:</strong> Gather your original bond conditions, final probation conditions, judgment, IID order, and latest DPS cancellation notice. With those, each requirement can be turned into a register entry with its exact deadline, who's responsible, and the proof of completion you need.</div>
+
+<footer>
+  This is a personal organizing tool, not legal advice. Your signed court orders, your probation officer, Texas DPS, and your attorney are the final word on every requirement and deadline.
+</footer>
+</div>
+
+<script>
+(function () {
+  var TASKS = [
+    { g: "URGENT – Deadlines", urgent: true, items: [
+      ["Verify DPS cancellation status", "Check the current DPS notice and confirm the effective date and reason."],
+      ["Confirm restricted interlock license status", "Verify whether DPS received your $10 fee and any required follow-up information."],
+      ["Confirm what prevents license cancellation", "Ask DPS what remains outstanding and obtain confirmation in writing."]
+    ]},
+    { g: "Court & Legal", items: [
+      ["Review signed judgment and sentencing order", "Identify every condition and deadline."],
+      ["Review original bond conditions", "Compare them with the final probation order."],
+      ["Ask attorney about IID duration", "Confirm whether the probation order requires IID throughout probation and whether modification is possible."],
+      ["Ask attorney about court notifications", "Determine who must be notified if IID requirements change or the device is removed."]
+    ]},
+    { g: "Probation", items: [
+      ["Review all probation conditions", "Record each condition, deadline, reporting requirement, and proof required."],
+      ["Confirm probation reporting schedule", "Record meeting dates and reporting instructions."],
+      ["Clarify DWI screening assessment", "Confirm provider, deadline, assessment type, and submission process."]
+    ]},
+    { g: "IID & DPS", items: [
+      ["Confirm IID remains operational", "Keep installation and service records."],
+      ["Record next IID service date", "Use the date provided by Smart Start."],
+      ["Save IID payment and service receipts", "File each receipt in the IID folder."],
+      ["Confirm restricted license delivery", "Record mailing or delivery confirmation when available."]
+    ]},
+    { g: "DWI Programs", items: [
+      ["Confirm 12-hour DWI course deadline", "Verify the approved provider and completion deadline."],
+      ["Complete 12-hour DWI education course", "Save the completion certificate."],
+      ["Confirm victim impact panel requirements", "Verify registration, completion, and proof-submission instructions."],
+      ["Complete DWI screening assessment", "Save the completion documentation and submission confirmation."]
+    ]}
+  ];
+
+  var REGISTER = [
+    ["Probation conditions", "Needs review", "Exact requirements and deadlines"],
+    ["Court judgment", "Needs review", "Sentencing terms"],
+    ["Original bond conditions", "Needs comparison", "Whether any conditions continued or were replaced"],
+    ["IID requirement", "Active / verify terms", "Exact duration and reporting obligations"],
+    ["DPS cancellation notice", "Urgent / verify", "Effective date and current status"],
+    ["Restricted license", "Pending confirmation", "DPS processing and delivery"],
+    ["$10 DPS fee", "Previously reported paid", "DPS acknowledgment"],
+    ["12-hour DWI course", "Registered", "Completion and certificate"],
+    ["DWI screening assessment", "Needs clarification", "Provider, deadline, completion"],
+    ["Victim impact panel", "Registered", "Completion and proof"]
+  ];
+  var STATUSES = ["Urgent / verify", "Needs review", "Needs comparison", "Needs clarification", "Active / verify terms",
+    "Pending confirmation", "Previously reported paid", "Registered", "In progress", "Verified", "Completed", "Submitted"];
+
+  var KEY = "caseCommandTXDWI.v1";
+  var state;
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+  state.checks = state.checks || {};
+  state.status = state.status || {};
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  // Checklist
+  var body = document.getElementById("checklist-body");
+  var total = 0;
+  TASKS.forEach(function (grp) {
+    var h = document.createElement("div");
+    h.className = "group-title" + (grp.urgent ? " urgent" : "");
+    h.textContent = grp.g;
+    body.appendChild(h);
+    grp.items.forEach(function (it) {
+      var id = "t" + (total++);
+      var lab = document.createElement("label");
+      lab.className = "task";
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = !!state.checks[id];
+      var span = document.createElement("span");
+      var t = document.createElement("span"); t.className = "t"; t.textContent = it[0];
+      var d = document.createElement("span"); d.className = "d"; d.textContent = it[1];
+      span.appendChild(t); span.appendChild(d);
+      lab.appendChild(cb); lab.appendChild(span);
+      if (cb.checked) lab.classList.add("done");
+      cb.addEventListener("change", function () {
+        state.checks[id] = cb.checked;
+        lab.classList.toggle("done", cb.checked);
+        save(); updateProgress();
+      });
+      body.appendChild(lab);
+    });
+  });
+  document.getElementById("totalCount").textContent = total;
+  function updateProgress() {
+    var n = Object.keys(state.checks).filter(function (k) { return state.checks[k]; }).length;
+    document.getElementById("doneCount").textContent = n;
+    document.getElementById("barFill").style.width = (100 * n / total) + "%";
+  }
+  updateProgress();
+  document.getElementById("resetChecks").addEventListener("click", function () {
+    if (!confirm("Clear all checkmarks?")) return;
+    state.checks = {}; save();
+    document.querySelectorAll("label.task").forEach(function (l) { l.classList.remove("done"); l.querySelector("input").checked = false; });
+    updateProgress();
+  });
+
+  // Register
+  function statusClass(s) {
+    if (/urgent/i.test(s)) return "s-urgent";
+    if (/verified|completed|submitted/i.test(s)) return "s-done";
+    if (/needs|pending|verify/i.test(s)) return "s-review";
+    return "";
+  }
+  var tbody = document.querySelector("#registerTable tbody");
+  REGISTER.forEach(function (r, i) {
+    var tr = document.createElement("tr");
+    var td1 = document.createElement("td"); td1.innerHTML = "<b></b>"; td1.firstChild.textContent = r[0];
+    var td2 = document.createElement("td");
+    var sel = document.createElement("select"); sel.className = "status";
+    sel.setAttribute("aria-label", "Status for " + r[0]);
+    var cur = state.status["r" + i] || r[1];
+    STATUSES.forEach(function (s) { var o = document.createElement("option"); o.textContent = s; if (s === cur) o.selected = true; sel.appendChild(o); });
+    var sp = document.createElement("span");
+    function paint() { sel.className = "status " + statusClass(sel.value); sp.className = "status-print " + statusClass(sel.value); sp.textContent = sel.value; }
+    paint();
+    sel.addEventListener("change", function () { state.status["r" + i] = sel.value; save(); paint(); });
+    td2.appendChild(sel); td2.appendChild(sp);
+    var td3 = document.createElement("td"); td3.textContent = r[2];
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+    tbody.appendChild(tr);
+  });
+
+  // File name builder
+  var FOLDERS = {
+    "Court": "01 – Court Documents & Orders", "Probation": "02 – Probation Requirements",
+    "IID": "03 – Ignition Interlock (IID)", "DPS": "04 – Texas DPS & Driver License",
+    "DWI Program": "05 – DWI Education & Assessments", "Payment": "06 – Payments & Receipts",
+    "Attorney": "07 – Attorney & Probation Correspondence", "Certificate": "08 – Completion Certificates & Records"
+  };
+  var fd = document.getElementById("fnDate"), ft = document.getElementById("fnType"),
+      fx = document.getElementById("fnDesc"), fe = document.getElementById("fnExt"),
+      fo = document.getElementById("fnOut"), ff = document.getElementById("fnFolder");
+  var now = new Date();
+  fd.value = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  ft.value = "DPS";
+  function build() {
+    var desc = (fx.value.trim() || "Restricted License Email").replace(/[\/\\:*?"<>|]/g, "-");
+    fo.textContent = (fd.value || "YYYY-MM-DD") + " – " + ft.value + " – " + desc + fe.value;
+    ff.textContent = FOLDERS[ft.value];
+  }
+  [fd, ft, fx, fe].forEach(function (el) { el.addEventListener("input", build); el.addEventListener("change", build); });
+  build();
+  document.getElementById("fnCopy").addEventListener("click", function () {
+    var b = this;
+    var txt = fo.textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () {
+      b.textContent = "Copied ✓"; setTimeout(function () { b.textContent = "Copy file name"; }, 1500);
+    }, function () { prompt("Copy this file name:", txt); });
+  });
+})();
+</script>
+</body>
+</html>
